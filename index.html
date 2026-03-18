@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clima</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>Previsão do Tempo</h1>
+
+  <input type="text" id="cidade" placeholder="Digite uma cidade..." />
+  <button onclick="buscarClima()">Buscar</button>
+
+  <div id="resultado">
+    <h2 id="nomeCidade"></h2>
+    <p id="temperatura"></p>
+    <p id="umidade"></p>
+    <p id="vento"></p>
+  </div>
+
+  <p id="mensagem"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
