@@ -11,7 +11,7 @@ async function buscarClima() {
   mensagem.textContent = 'Buscando...';
   resultado.style.display = 'none';
 
-  // Passo 1: buscar as coordenadas da cidade
+ 
   var geoResposta = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + cidade + '&count=1&language=pt');
   var geoData = await geoResposta.json();
 
@@ -25,7 +25,7 @@ async function buscarClima() {
   var nome = geoData.results[0].name;
   var pais = geoData.results[0].country;
 
-  // Passo 2: buscar o clima usando as coordenadas
+  
   var climaResposta = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,wind_speed_10m');
   var climaData = await climaResposta.json();
 
@@ -33,7 +33,7 @@ async function buscarClima() {
   var umidade = climaData.current.relative_humidity_2m;
   var vento = climaData.current.wind_speed_10m;
 
-  // Passo 3: mostrar os dados na tela
+  
   document.getElementById('nomeCidade').textContent = nome + ', ' + pais;
   document.getElementById('temperatura').textContent = 'Temperatura: ' + temp + '°C';
   document.getElementById('umidade').textContent = 'Umidade: ' + umidade + '%';
